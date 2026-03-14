@@ -6,6 +6,14 @@
 void SimulateDeletion() {
     HWND hwnd = GetConsoleWindow();
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    ShowWindow(hwnd, SW_SHOW);
+    SetForegroundWindow(hwnd);
+    keybd_event(VK_MENU, 0x38, 0, 0);
+    keybd_event(VK_RETURN, 0x1c, 0, 0);
+    keybd_event(VK_RETURN, 0x1c, KEYEVENTF_KEYUP, 0);
+    keybd_event(VK_MENU, 0x38, KEYEVENTF_KEYUP, 0);
+
+    Sleep(500);
     CONSOLE_FONT_INFOEX cfi;
     cfi.cbSize = sizeof(cfi);
     cfi.nFont = 0;
@@ -15,16 +23,11 @@ void SimulateDeletion() {
     cfi.FontWeight = FW_BOLD;
     lstrcpyW(cfi.FaceName, L"Consolas");
     SetCurrentConsoleFontEx(hConsole, FALSE, &cfi);
-    ShowWindow(hwnd, SW_RESTORE);
-    ShowWindow(hwnd, SW_SHOWMAXIMIZED);
-
-    SetForegroundWindow(hwnd);
-    SetActiveWindow(hwnd);
-    SetFocus(hwnd);
     SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+
+    system("cls");
     SetConsoleTextAttribute(hConsole, 12);
-    SetConsoleTextAttribute(hConsole, 12);
-    std::cout << "\n[WARNING] Initiated forced deletion procedure...\n";
+    std::cout << "[WARNING] Initiated forced deletion procedure...\n";
     Sleep(1500);
 
     std::vector<std::string> fakeFiles = {
@@ -35,13 +38,11 @@ void SimulateDeletion() {
 
     for (int i = 0; i < 40; ++i) {
         const std::string& file = fakeFiles[rand() % fakeFiles.size()];
-        std::cout << R"(Deleting: C:\Windows\System32\)" << file
-                  << " ... [OK]" << std::endl;
+        std::cout << R"(Deleting: C:\Windows\System32\)" << file << " ... [OK]" << std::endl;
         Sleep(20 + (rand() % 100));
     }
 
     std::cout << "\n[CRITICAL ERROR] System kernel corrupted.\n";
-
     Beep(750, 1000);
     std::cout << "System halt in 3... 2... 1...\n";
     Sleep(3000);
