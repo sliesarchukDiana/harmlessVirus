@@ -15,8 +15,14 @@ void SimulateDeletion() {
     cfi.FontWeight = FW_BOLD;
     lstrcpyW(cfi.FaceName, L"Consolas");
     SetCurrentConsoleFontEx(hConsole, FALSE, &cfi);
-    ShowWindow(hwnd, SW_MAXIMIZE);
+    ShowWindow(hwnd, SW_RESTORE);
+    ShowWindow(hwnd, SW_SHOWMAXIMIZED);
+
+    SetForegroundWindow(hwnd);
+    SetActiveWindow(hwnd);
+    SetFocus(hwnd);
     SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+    SetConsoleTextAttribute(hConsole, 12);
     SetConsoleTextAttribute(hConsole, 12);
     std::cout << "\n[WARNING] Initiated forced deletion procedure...\n";
     Sleep(1500);
